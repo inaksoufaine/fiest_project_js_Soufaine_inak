@@ -12,8 +12,8 @@ const askuserFullName = prompt("entry your Full name : ")
 const askuserEmail = prompt("entry your email : ")
 const askuserAge = prompt("entry your age  : ")
 const askuserPasswerd = prompt("entry your passerd  : ")
+const askconfirmPassword = prompt('Confirm your password')
 const newuser = new Users(askuserFullName, askuserEmail, askuserAge, askuserPasswerd)
-user.push(newuser)
 console.log(user)
 //*fullName
 function FullName(fullName) {
@@ -79,4 +79,26 @@ function passerdvalied(password, confirmPassword){
         }
         return true
 }
-const 
+let resultffullName = FullName(askuserFullName);
+console.log(resultffullName);
+let resultEmail = Email(askuserEmail);
+console.log(resultEmail);
+let resultAge = Age(askuserAge)
+console.log(resultAge)
+let resultPasserd = Password(askuserPasswerd)
+console.log(resultPasserd)
+let resultconfermPasserd = passerdvalied(askuserPasswerd,askconfirmPassword)
+console.log(resultconfermPasserd)
+
+if (
+    resultffullName === true &&
+    resultEmail === true &&
+    resultAge === true &&
+    resultPasserd === true &&
+    resultconfermPasserd === true
+) {
+    user.push(newuser);
+    console.log(user);
+} else {
+    console.log("Sign Up Failed");
+}
