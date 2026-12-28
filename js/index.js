@@ -90,7 +90,15 @@ function Login(email, password) {
     }
     return true
 }
+function ChangePassword(email, newPassword) {
+    let chik_acctont_email = user.find(e => e.email === email);
+    if (!chik_acctont_email) {
+        return "i dont have email ";
+    }
+    chik_acctont_email.passerd = newPassword;
+    return true;
 
+}
     let resultffullName = FullName(askuserFullName);
     console.log(resultffullName);
     let resultEmail = Email(askuserEmail);
