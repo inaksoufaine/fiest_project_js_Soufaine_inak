@@ -113,7 +113,7 @@ function ChangePassword(email, newPassword) {
     return true;
 }
 
-function SignUp() {
+function sin_up() {
 
     let askuserFullName;
     let askuserEmail;
@@ -215,7 +215,7 @@ while (test) {
 
     if (chno_tkhtar === "1" || chno_tkhtar === "Sign Up") {
 
-        SignUp();
+        sin_up();
 
     } else if (chno_tkhtar === "2" || chno_tkhtar === "Log In") {
 
