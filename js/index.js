@@ -61,44 +61,56 @@ function Age(age) {
 function Password(password) {
     if (!password) {
         return "input is null"
-    } else if (password !== password.trim()  ||  password.includes(" ")  ) {
+    } else if (password !== password.trim() || password.includes(" ")) {
         return "invalid email spacesl"
-    }else if (password.length < 7){
+    } else if (password.length < 7) {
         return "length not valied"
 
-    }else if (!password.includes("/") && !password.includes("*") 
-         && !password.includes("+") && !password.includes("-") &&
-         !password.includes("#")  && !password.includes("@")  ){
+    } else if (!password.includes("/") && !password.includes("*")
+        && !password.includes("+") && !password.includes("-") &&
+        !password.includes("#") && !password.includes("@")) {
         return "dont accipet @ # - + * /"
     }
     return true
 }
-function passerdvalied(password, confirmPassword){
-        if (confirmPassword !== password  ){
-            return "password not match"
-        }
-        return true
+function passerdvalied(password, confirmPassword) {
+    if (confirmPassword !== password) {
+        return "password not match"
+    }
+    return true
 }
-let resultffullName = FullName(askuserFullName);
-console.log(resultffullName);
-let resultEmail = Email(askuserEmail);
-console.log(resultEmail);
-let resultAge = Age(askuserAge)
-console.log(resultAge)
-let resultPasserd = Password(askuserPasswerd)
-console.log(resultPasserd)
-let resultconfermPasserd = passerdvalied(askuserPasswerd,askconfirmPassword)
-console.log(resultconfermPasserd)
+function Login(email, password) {
+    let chik_acctont_email = user.find(e => e.email === email);
+    if (!chik_acctont_email) {
+        return "Email not found";
+    }
+    let chik_accton_password = chik_acctont_email.passerd;
+    if (chik_accton_password !== password) {
+        return "Wrong password";
+    }
+    return true
+}
 
-if (
-    resultffullName === true &&
-    resultEmail === true &&
-    resultAge === true &&
-    resultPasserd === true &&
-    resultconfermPasserd === true
-) {
-    user.push(newuser);
-    console.log(user);
-} else {
-    console.log("Sign Up Failed");
-}
+    let resultffullName = FullName(askuserFullName);
+    console.log(resultffullName);
+    let resultEmail = Email(askuserEmail);
+    console.log(resultEmail);
+    let resultAge = Age(askuserAge)
+    console.log(resultAge)
+    let resultPasserd = Password(askuserPasswerd)
+    console.log(resultPasserd)
+    let resultconfermPasserd = passerdvalied(askuserPasswerd, askconfirmPassword)
+    console.log(resultconfermPasserd)
+
+    if (
+        resultffullName === true &&
+        resultEmail === true &&
+        resultAge === true &&
+        resultPasserd === true &&
+        resultconfermPasserd === true
+    ) {
+        user.push(newuser);
+        console.log(user);
+    } else {
+        console.log("Sign Up Failed");
+    }
